@@ -8,8 +8,8 @@ import RecipeHoverOverlay from './RecipeHoverOverlay.jsx';
 import SaveRecipeButton from './SaveRecipeButton.jsx';
 import './_recipe-card.scss';
 
-// Cuántas categorías entran sobre la foto; el resto se resume en un chip "+N".
-const MAX_VISIBLE_CATEGORIES = 3;
+// Una categoría sobre la foto; el resto se resume en un círculo "+N".
+const MAX_VISIBLE_CATEGORIES = 1;
 
 // Recibe: timeMinutes (número, string o null). Devuelve: el texto del tiempo de la receta.
 const formatTime = (timeMinutes) =>
@@ -88,10 +88,15 @@ function RecipeCard({
         {visibleCategories.length > 0 && (
           <div className="RecipeCard-categories">
             {visibleCategories.map((category) => (
-              <span key={category} className="RecipeCard-category">{category}</span>
+              <span key={category} className="RecipeCard-category" title={category}>{category}</span>
             ))}
             {hiddenCategoriesCount > 0 && (
-              <span className="RecipeCard-category">+{hiddenCategoriesCount}</span>
+              <span
+                className="RecipeCard-category RecipeCard-category--extra"
+                title={categories.slice(MAX_VISIBLE_CATEGORIES).join(', ')}
+              >
+                +{hiddenCategoriesCount}
+              </span>
             )}
           </div>
         )}

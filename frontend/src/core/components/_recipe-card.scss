@@ -109,11 +109,12 @@
     bottom: $spacing-md;
     right: 56px; // deja lugar al botón de guardar, arriba a la derecha
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: $spacing-xs;
   }
 
   &-category {
+    min-width: 0;
     padding: 4px $spacing-sm;
     border-radius: $radius-full;
     background: with-opacity($color-surface-container-lowest, 0.85);
@@ -122,7 +123,19 @@
     font-family: $font-body;
     font-size: 12px;
     font-weight: 700;
+    line-height: 20px;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &--extra {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 28px;
+      height: 28px;
+      padding: 0;
+    }
   }
 
   // Botón de guardar (SaveRecipeButton): arriba a la derecha de la foto.
