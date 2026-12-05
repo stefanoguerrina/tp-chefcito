@@ -241,8 +241,9 @@ Ese recorrido no modifica datos ni levanta servidores locales. La evidencia actu
 
 ## Entrega y revisión docente
 
-La propuesta y el modelo están en [docs/proposal.md](docs/proposal.md). El enlace al video se
-incorporará allí al terminar su grabación. El repositorio es público y tiene
+La propuesta y el modelo están en [docs/proposal.md](docs/proposal.md). El video de funcionamiento
+está enlazado en [docs/README.md](docs/README.md) y debe incluirse también en el formulario de entrega.
+El repositorio es público y tiene
 [Issues habilitados](https://github.com/stefanoguerrina/tp-chefcito/issues) para las correcciones
 de los docentes. API, seguimiento y despliegue están enlazados desde [docs/README.md](docs/README.md).
 

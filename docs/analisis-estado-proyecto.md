@@ -26,8 +26,8 @@ PRs están en [proposal.md](proposal.md); las instrucciones de ejecución, en el
 
 La ejecución de los tests, los comandos para repetirla y sus resultados están en
 [tests.md](tests.md). La última corrección de las tarjetas está integrada en `main` y publicada.
-Los cambios de documentación y tests de este cierre deben integrarse antes de entregar sus
-enlaces definitivos.
+Antes de enviar los enlaces definitivos, la versión entregada debe incluir también la
+actualización del enlace del video.
 
 ## Entregables
 
@@ -39,7 +39,7 @@ enlaces definitivos.
 | Metodología, tracking y avance | Actualizados a partir de hechos e historial verificable |
 | Evidencia de tests automáticos | Actualizada al 05/12/2026 |
 | Links del despliegue y cuentas de usuario/administrador | Publicados en [deploy.md](deploy.md#12-links-y-credenciales) |
-| Video de funcionamiento | **Pendiente de grabación y publicación**, al terminar este cierre |
+| Video de funcionamiento | Grabado y publicado; enlazado en el [índice de documentación](README.md) |
 | Formulario final | Completar con los enlaces definitivos y el video |
 
 No se realizaron reuniones formales adicionales de cierre. [minutas.md](minutas.md) conserva
@@ -48,19 +48,16 @@ La guía de estudio se mantiene para la preparación de la defensa.
 
 ## Orden para finalizar
 
-1. Revisar e integrar la documentación y los tests de cierre a la versión que se entregará.
-2. Ensayar los cuatro CU en la aplicación publicada, especialmente la donación con el
-   comprador de prueba de Mercado Pago. Los accesos de ese comprador se comparten por un
-   canal privado, nunca en el repositorio.
-3. Grabar y publicar el video, verificar que el docente pueda verlo e incorporar su enlace
-   en [la propuesta](proposal.md#video-de-funcionamiento).
-4. Completar el formulario con todos los integrantes, enlaces y contacto de Telegram.
-5. Atender durante la semana las correcciones mandatorias que indiquen los docentes.
+1. Publicar la actualización de la documentación que registra el enlace del video.
+2. Comprobar que los docentes puedan acceder al video y al resto de los recursos sin pedir permisos.
+3. Completar el formulario con todos los integrantes, enlaces y contacto de Telegram,
+   incluyendo la URL del video en el campo específico.
+4. Atender durante la semana las correcciones mandatorias que indiquen los docentes.
 
 El formulario solicita al menos una semana de anticipación: para una defensa el 14/12,
 la referencia es el **07/12/2026**, según el horario coordinado con el docente.
 
-## Comprobación antes del video y la defensa
+## Comprobación antes de la defensa
 
 - Abrir la aplicación con anticipación para que Render esté activo.
 - Comprobar ambos accesos y las recetas necesarias para el recorrido.

@@ -139,8 +139,3 @@ está en [tests.md](tests.md).
 | API | [api.md](api.md) |
 | Tests y evidencia | [tests.md](tests.md) |
 | Revisión docente | [Issues](https://github.com/stefanoguerrina/tp-chefcito/issues) |
-
-### Video de funcionamiento
-
-Pendiente de grabación y publicación. Se incorporará aquí el enlace accesible a los docentes
-y se incluirá en el formulario al terminar la grabación.

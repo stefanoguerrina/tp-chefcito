@@ -65,8 +65,8 @@ Actualización de cierre: **05/12/2026**, para la defensa del **14/12/2026**.
 | T-6.2 | Frontend: cuatro casos de componente y un E2E aprobado contra la aplicación publicada el 05/12 ([tests.md](tests.md)) | Juan, Gastón | Hecha |
 | T-6.3 | Documentación de entrega: README, API, propuesta hasta #43 y commits posteriores, metodología, tracking, avance y evidencia actualizada | Stéfano | Hecha |
 | T-6.4 | Deploy en Render, Vercel, Aiven y Cloudinary; accesos publicados y E2E verificado el 05/12 ([deploy.md](deploy.md)) | Gastón | Hecha |
-| T-6.5 | Video de la aplicación | Juan | Pendiente |
-| T-6.6 | Integrar la documentación y evidencia de cierre a la versión entregada y completar el formulario con el video y todos los enlaces definitivos | Stéfano | En curso |
+| T-6.5 | Video de la aplicación grabado y publicado ([enlace en la documentación](README.md)) | Juan | Hecha |
+| T-6.6 | Publicar la actualización de enlaces y completar el formulario con el video y todos los enlaces definitivos | Stéfano | En curso |
 | T-6.7 | Repositorio público y canal de revisión docente: Issues habilitados y verificados el 05/12 | Stéfano | Hecha |
 
 ## Bugs corregidos
@@ -102,6 +102,6 @@ Las correcciones mandatorias que indiquen durante la revisión se atienden antes
 |---|---|
 | Webhook de Mercado Pago | El CU actual confirma el pago consultando a Mercado Pago. Un webhook complementaría ese mecanismo, pero no es un faltante del alcance entregado |
 
-La preparación pendiente del video y la incorporación de su enlace están registradas en T-6.5
-y T-6.6. No se agregan reuniones ficticias al seguimiento; el avance real se registra en
+El video de T-6.5 está grabado y publicado. T-6.6 registra el cierre del formulario y la
+publicación de los enlaces definitivos. El avance real se registra en
 [minutas.md](minutas.md).
