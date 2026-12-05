@@ -95,7 +95,7 @@ Todas las rutas son solo para administradores.
 
 | Método | Ruta | Acceso | Query | Respuestas |
 |---|---|---|---|---|
-| GET | `/admin/summary` | Admin | | 200 cifras del dashboard (usuarios, recetas, reseñas, ingredientes, categorías, datos de los gráficos), contadas en la base |
+| GET | `/admin/summary` | Admin | | 200 cifras del dashboard (usuarios activos/inactivos, recetas, ingredientes, categorías, roles y datos de los gráficos), contadas en la base |
 | GET | `/admin/users` | Admin | `status` (`all`, `active`, `inactive`), `q` (búsqueda), `page` | 200 página de 6 usuarios con roles, cantidad de recetas y valoración |
 
 ## Categorías de receta

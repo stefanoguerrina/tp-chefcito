@@ -9,10 +9,14 @@ el [README.md](../README.md) de la raíz.
 | [api.md](api.md) | Documentación de la API: endpoints, accesos, datos que reciben y respuestas |
 | [metodologia.md](metodologia.md) | Metodología de trabajo y flujo de git |
 | [tracking.md](tracking.md) | Seguimiento de tareas por fase, bugs corregidos e issues abiertos |
-| [minutas.md](minutas.md) | Avance por fase, devoluciones de los profesores y minutas de reunión |
+| [minutas.md](minutas.md) | Avance respaldado por commits y PRs y devoluciones recibidas |
 | [tests.md](tests.md) | Tests automatizados: qué prueba cada uno, cómo se corren y evidencia de la ejecución |
 | [deploy.md](deploy.md) | Deploy: hosting elegido, pasos, variables de entorno, riesgos, y links y credenciales de la aplicación publicada |
 | [demo-seed.sql](demo-seed.sql) | Datos de prueba para cargar en la base, con los usuarios de demo |
+| [Video de funcionamiento](proposal.md#video-de-funcionamiento) | Enlace por incorporar al terminar la grabación |
+
+La aplicación publicada y sus credenciales están en [deploy.md](deploy.md#12-links-y-credenciales).
+Los docentes pueden registrar las correcciones en los [Issues del repositorio](https://github.com/stefanoguerrina/tp-chefcito/issues).
 
 Documentos internos del equipo:
 

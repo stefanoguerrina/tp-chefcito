@@ -131,8 +131,18 @@ reiniciar el backend.
 
 ## Usuarios de prueba
 
-Todos los usuarios cargados por `demo-seed.sql` tienen la contraseña `123456`. Se puede iniciar
-sesión con el nombre de usuario o con el email.
+Para evaluar la **aplicación publicada**, ingresar con el nombre de usuario:
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `juanperez` | `123456` | Usuario |
+| `admindemo` | `123456` | Administrador |
+
+La primera carga del backend después de un período sin uso puede tardar hasta un minuto.
+Los detalles del despliegue están en [docs/deploy.md](docs/deploy.md#12-links-y-credenciales).
+
+La tabla siguiente corresponde a la **instalación local** con `demo-seed.sql`. Todas esas
+cuentas tienen la contraseña `123456` y admiten el nombre de usuario o el email indicado:
 
 | Usuario | Email | Rol |
 |---|---|---|
@@ -199,6 +209,11 @@ base aparte. Solo corre si existe `backend/.env.test`; si no está, esa parte se
 2. Crear las tablas en esa base (si no existe, la crea): `npm run test:db`.
 3. Correr `npm test`.
 
+La ejecución de entrega tiene **40 casos aprobados de backend** (30 unitarios y 10 de
+integración), incluidos los permisos de usuario y administrador y la conservación de reseñas
+al desguardar una receta. Para acreditar la integración, ejecutar con `.env.test`: una
+corrida que omita los casos con MySQL no sustituye la prueba completa.
+
 ### Frontend
 
 ```bash
@@ -213,10 +228,29 @@ necesita la base de desarrollo con los datos de `demo-seed.sql`. Si el backend y
 están corriendo, los levanta solo. El reporte queda en `frontend/playwright-report/`
 (`npx playwright show-report` lo abre).
 
+Para ejecutar el mismo E2E contra la aplicación publicada, desde `frontend/` en PowerShell:
+
+```powershell
+$env:E2E_BASE_URL='https://chefcito-gold.vercel.app'
+npm.cmd run test:e2e
+Remove-Item Env:E2E_BASE_URL
+```
+
+Ese recorrido no modifica datos ni levanta servidores locales. La evidencia actualizada
+(40 tests de backend, 4 de componente y 1 E2E) está en [docs/tests.md](docs/tests.md).
+
+## Entrega y revisión docente
+
+La propuesta y el modelo están en [docs/proposal.md](docs/proposal.md). El enlace al video se
+incorporará allí al terminar su grabación. El repositorio es público y tiene
+[Issues habilitados](https://github.com/stefanoguerrina/tp-chefcito/issues) para las correcciones
+de los docentes. API, seguimiento y despliegue están enlazados desde [docs/README.md](docs/README.md).
+
 ## Problemas comunes
 
-- **Los acentos se ven mal** (por ejemplo "Ã¡" en vez de "á"): la base se creó o se cargó con
-  otro juego de caracteres. Borrar la base, crearla como en el paso 1 y repetir los pasos 3 y 4.
+- **Los acentos se ven mal** (por ejemplo "Ã¡" en vez de "á"): revisar el juego de caracteres
+  del cliente y de la base (`utf8mb4`). El SQL de instalación comienza con `SET NAMES utf8mb4`.
+  Corregir la importación en una base local de prueba; no borrar la base publicada.
 - **El frontend no trae datos**: revisar que el backend esté corriendo y que
   `VITE_API_BASE_URL` apunte a él. Si se cambia el `.env` del frontend, reiniciar `npm run dev`.
 - **Error de conexión a la base al levantar el backend**: revisar usuario, contraseña y nombre de

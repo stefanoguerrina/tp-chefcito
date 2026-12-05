@@ -6,6 +6,8 @@ la terminó integrando.
 
 Estados: **Hecha**, **En curso**, **Pendiente**.
 
+Actualización de cierre: **05/12/2026**, para la defensa del **14/12/2026**.
+
 ## Fase 1: Infraestructura y base de datos
 
 | Tarea | Descripción | Asignada a | Estado | PR |
@@ -52,19 +54,20 @@ Estados: **Hecha**, **En curso**, **Pendiente**.
 |---|---|---|---|---|
 | T-5.1 | Integración con Gemini en el backend | Stéfano | Hecha | [#21](https://github.com/stefanoguerrina/tp-chefcito/pull/21) (Gastón) |
 | T-5.2 | Chat en el frontend | Elías | Hecha | [#21](https://github.com/stefanoguerrina/tp-chefcito/pull/21) (Gastón) |
-| T-5.3 | QA y corrección de errores del frontend | Juan | En curso | [#16](https://github.com/stefanoguerrina/tp-chefcito/pull/16), [#29](https://github.com/stefanoguerrina/tp-chefcito/pull/29) (Stéfano), [#28](https://github.com/stefanoguerrina/tp-chefcito/pull/28) (Juan) |
+| T-5.3 | QA y corrección de errores del frontend; cierre del recorrido documentado y ajuste de categorías de las tarjetas | Juan | Hecha | [#16](https://github.com/stefanoguerrina/tp-chefcito/pull/16), [#29](https://github.com/stefanoguerrina/tp-chefcito/pull/29) (Stéfano), [#28](https://github.com/stefanoguerrina/tp-chefcito/pull/28) (Juan), [#40](https://github.com/stefanoguerrina/tp-chefcito/pull/40), commit `a6321df` |
 | T-5.4 | Optimización de consultas y manejo de errores del backend | Gastón | Hecha | [#23](https://github.com/stefanoguerrina/tp-chefcito/pull/23), [#29](https://github.com/stefanoguerrina/tp-chefcito/pull/29), [#31](https://github.com/stefanoguerrina/tp-chefcito/pull/31) (Stéfano) |
 
 ## Fase 6: Entrega final
 
 | Tarea | Descripción | Asignada a | Estado |
 |---|---|---|---|
-| T-6.1 | Tests: 1 unitario por integrante y 1 de integración en el backend, con base de test aparte ([#34](https://github.com/stefanoguerrina/tp-chefcito/pull/34)) | Todos | Hecha |
-| T-6.2 | Tests del frontend: 1 de componente y 1 end-to-end ([#34](https://github.com/stefanoguerrina/tp-chefcito/pull/34)) | Juan, Gastón | Hecha |
-| T-6.3 | Documentación: README, API, metodología, tracking y minutas ([#32](https://github.com/stefanoguerrina/tp-chefcito/pull/32)) | Stéfano | Hecha |
-| T-6.4 | Deploy de backend (Render), frontend (Vercel), base de datos (Aiven) y fotos (Cloudinary), publicado y probado el 12/10, con links y usuarios en [deploy.md](deploy.md) ([#36](https://github.com/stefanoguerrina/tp-chefcito/pull/36), [#38](https://github.com/stefanoguerrina/tp-chefcito/pull/38), Stéfano) | Gastón | Hecha |
+| T-6.1 | Backend: cinco suites unitarias y una de integración; 40 casos aprobados el 05/12, con MySQL de test aparte y permisos de ambos niveles comprobados ([tests.md](tests.md)) | Todos | Hecha |
+| T-6.2 | Frontend: cuatro casos de componente y un E2E aprobado contra la aplicación publicada el 05/12 ([tests.md](tests.md)) | Juan, Gastón | Hecha |
+| T-6.3 | Documentación de entrega: README, API, propuesta hasta #43 y commits posteriores, metodología, tracking, avance y evidencia actualizada | Stéfano | Hecha |
+| T-6.4 | Deploy en Render, Vercel, Aiven y Cloudinary; accesos publicados y E2E verificado el 05/12 ([deploy.md](deploy.md)) | Gastón | Hecha |
 | T-6.5 | Video de la aplicación | Juan | Pendiente |
-| T-6.6 | Pull request de `develop` a `main` ([#37](https://github.com/stefanoguerrina/tp-chefcito/pull/37), [#39](https://github.com/stefanoguerrina/tp-chefcito/pull/39), [#41](https://github.com/stefanoguerrina/tp-chefcito/pull/41); repetirlo con lo último antes de entregar) y formulario de entrega | Stéfano | En curso |
+| T-6.6 | Integrar la documentación y evidencia de cierre a la versión entregada y completar el formulario con el video y todos los enlaces definitivos | Stéfano | En curso |
+| T-6.7 | Repositorio público y canal de revisión docente: Issues habilitados y verificados el 05/12 | Stéfano | Hecha |
 
 ## Bugs corregidos
 
@@ -87,10 +90,18 @@ Estados: **Hecha**, **En curso**, **Pendiente**.
 | En el registro desde el celular, el calendario podía abrirse fuera de la vista, empezaba en el año actual y dejaba elegir fechas futuras | El calendario se dibuja sobre toda la página, la lista de años abre en el año elegido y los días futuros no se pueden elegir | [#40](https://github.com/stefanoguerrina/tp-chefcito/pull/40) |
 | "Mis recetas" y "Donaciones" se salían de la pantalla en celulares angostos, y el navegador achicaba la página | Grillas que se adaptan al ancho (sin desbordes de 320 a 390 px) | [#40](https://github.com/stefanoguerrina/tp-chefcito/pull/40) |
 | Auditoría de seguridad: el frontend respondía `Access-Control-Allow-Origin: *` (CORS permisivo, OWASP A05), por defecto de Vercel | `frontend/vercel.json` limita esa cabecera al dominio del frontend; la API ya estaba restringida con `CORS_ORIGINS` | [#40](https://github.com/stefanoguerrina/tp-chefcito/pull/40) |
+| Desguardar borraba las reseñas que dependían de `userrecipe` | Se conserva el vínculo con `isSaved: false` cuando tiene reseñas; regresión automatizada en `userRecipeService.test.ts` | [#42](https://github.com/stefanoguerrina/tp-chefcito/pull/42), [#43](https://github.com/stefanoguerrina/tp-chefcito/pull/43) |
+| Varias categorías sobre la foto ocupaban demasiadas filas | Una categoría y contador circular `+N`, con los nombres restantes al pasar el mouse | [`a6321df`](https://github.com/stefanoguerrina/tp-chefcito/commit/a6321df) |
 
-## Issues abiertos
+## Revisión docente y mejoras voluntarias
 
-| Issue | Detalle |
+Los docentes pueden registrar sus correcciones en los [Issues del repositorio](https://github.com/stefanoguerrina/tp-chefcito/issues).
+Las correcciones mandatorias que indiquen durante la revisión se atienden antes de la aprobación.
+
+| Mejora voluntaria | Detalle |
 |---|---|
-| Sin webhook de Mercado Pago | El pago se confirma consultando a Mercado Pago; con el deploy en https se podría sumar el webhook |
-| Recorrido visual pendiente | Revisadas en celular (320, 360 y 390 px, modo claro) las pantallas de usuario, el panel admin, el login, el registro y el calendario. Falta 768 px y el modo oscuro en celular |
+| Webhook de Mercado Pago | El CU actual confirma el pago consultando a Mercado Pago. Un webhook complementaría ese mecanismo, pero no es un faltante del alcance entregado |
+
+La preparación pendiente del video y la incorporación de su enlace están registradas en T-6.5
+y T-6.6. No se agregan reuniones ficticias al seguimiento; el avance real se registra en
+[minutas.md](minutas.md).

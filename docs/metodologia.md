@@ -3,13 +3,15 @@
 ## Metodología
 
 Trabajamos con una metodología ágil basada en **Kanban por fases**. El alcance de la
-[propuesta](proposal.md) se dividió en 5 fases (infraestructura, entidades base, núcleo del
-negocio, lógica avanzada, IA y cierre). Cada fase tiene 4 tareas, una por integrante,
-independientes entre sí para poder trabajar en paralelo y de forma asíncrona. Una fase se da por
+[propuesta](proposal.md) se dividió en 6 fases (infraestructura, entidades base, núcleo del
+negocio, lógica avanzada, IA y cierre, y entrega final). Las tareas se reparten por
+responsabilidad para poder trabajar en paralelo y de forma asíncrona. Una fase se da por
 cerrada cuando sus tareas están integradas en `develop`.
 
-El estado de cada tarea, los bugs y los pendientes están en [tracking.md](tracking.md). Las
-reuniones y el avance por fase están en [minutas.md](minutas.md).
+El estado de cada tarea, los bugs y los pendientes están en [tracking.md](tracking.md). El
+avance por fase está en [minutas.md](minutas.md), reconstruido a partir de commits y PRs.
+No se realizaron reuniones formales adicionales para el cierre; no se presentan actas de
+reuniones que no ocurrieron.
 
 | Integrante | Rol |
 |---|---|

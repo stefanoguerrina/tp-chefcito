@@ -4,6 +4,9 @@ Qué es el deploy de Chefcito, qué pide la cátedra, qué servicios se usan (to
 gratis), cómo se resuelven las fotos, los pasos en orden, los riesgos y, al final, los links y
 las credenciales de la aplicación publicada.
 
+Revisión de entrega: **05/12/2026**. La aplicación está preparada para la defensa del 14/12.
+Las instrucciones de instalación inicial no son un procedimiento para reiniciar la base publicada.
+
 ## 1. Qué es hacer el deploy
 
 En desarrollo, Chefcito funciona en la computadora de cada uno: MySQL local, el backend en
@@ -57,20 +60,21 @@ La facultad no da recursos para hosting, así que todo el deploy usa planes grat
 |---|---|---|---|
 | Frontend | [Vercel](https://vercel.com) (Hobby) | Hosting de sitios estáticos con `https` | Ninguna para este uso |
 | Backend | [Render](https://render.com) (Free) | Un servicio Node con `https`, 750 horas por mes (alcanza para tenerlo todo el mes) | Se apaga a los 15 minutos sin uso y tarda hasta 1 minuto en volver a encenderse. Su disco es temporal: se borra en cada reinicio |
-| Base de datos | [Aiven](https://aiven.io) (Free MySQL) | MySQL 8 de 1 nodo, 1 GB de RAM y 1 GB de disco, sin vencimiento | Si no se usa por un tiempo puede apagarla: avisa por mail y se vuelve a encender desde el panel |
+| Base de datos | [Aiven](https://aiven.io) (servicio MySQL existente) | MySQL 8.4 administrado, con almacenamiento persistente | La entrega utiliza la instancia ya creada; consultar la disponibilidad y condiciones actuales del proveedor para nuevas altas |
 | Fotos | [Cloudinary](https://cloudinary.com) (Free) | 25 créditos por mes. Cada crédito equivale a 1 GB guardado, 1 GB descargado o 1000 transformaciones | Ninguna para este uso: las fotos ya llegan comprimidas (WebP, 1280 px) |
 
-Ninguno pide tarjeta para el plan gratis. Los límites cambian seguido: confirmarlos al crear
-cada cuenta.
+Los servicios ya están configurados para esta entrega. La disponibilidad, condiciones y
+cuotas de los planes dependen de cada proveedor; confirmarlas al crear una cuenta o servicio nuevo.
 
 Conviene crear las cuentas con un mail del equipo al que tengan acceso todos (o con la cuenta de
 GitHub de quien haga el deploy) y guardar las contraseñas en un lugar compartido del grupo,
 fuera del repositorio.
 
-Desde qué rama se publica: **`main`**. Render y Vercel están conectados a `main` (después del PR
-`develop` → `main`, [#37](https://github.com/stefanoguerrina/tp-chefcito/pull/37); la
-documentación del deploy llegó a `main` con [#38](https://github.com/stefanoguerrina/tp-chefcito/pull/38) y [#39](https://github.com/stefanoguerrina/tp-chefcito/pull/39)). Así lo
-publicado es exactamente lo entregado, y cada merge a `main` vuelve a publicar solo (ver
+Desde qué rama se publica: **`main`**. Render y Vercel están conectados a esa rama. La última
+integración general es el [#43](https://github.com/stefanoguerrina/tp-chefcito/pull/43), y el
+ajuste de categorías de las tarjetas está en
+[`a6321df`](https://github.com/stefanoguerrina/tp-chefcito/commit/a6321df). Cada actualización
+de `main` puede disparar un despliegue según el directorio modificado (ver
 [sección 10](#10-mantenimiento)).
 
 ## 4. Las fotos: por qué Cloudinary
@@ -196,12 +200,17 @@ que no estaba previsto en el plan.
 
 ### 6.2 Base de datos (Aiven)
 
-1. Crear la cuenta en Aiven y un servicio **MySQL** con el plan **Free**.
+La instancia de esta entrega ya existe. Estos pasos describen la configuración de una
+instancia nueva o vacía, no deben repetirse para grabar el video o publicar código.
+
+1. Usar el servicio **MySQL** del proyecto. Para una instalación independiente, crear otra
+   instancia con un plan disponible en ese momento.
 2. Copiar la **Service URI** del panel. Tiene la forma
    `mysql://avnadmin:<contraseña>@<host>:<puerto>/defaultdb?ssl-mode=REQUIRED`.
-3. Adaptarla para Prisma, que no entiende `ssl-mode`: reemplazar `?ssl-mode=REQUIRED` por
-   `?sslaccept=accept_invalid_certs`. La conexión sigue cifrada; solo no valida el certificado,
-   que Aiven firma con su propia autoridad. Esa URL adaptada es la `DATABASE_URL`.
+3. Adaptar los parámetros a Prisma, que no utiliza `ssl-mode`. Para una conexión con
+   validación del certificado, descargar el CA del proyecto y usar
+   `?sslcert=/ruta/privada/ca.pem&sslaccept=strict`. La ruta debe existir en el equipo o
+   servicio que realiza la conexión. La URL y el certificado se configuran fuera del repositorio.
 4. Revisar el juego de caracteres de la base (desde MySQL Workbench conectado a Aiven):
    `SELECT @@character_set_database, @@collation_database;` tiene que dar `utf8mb4` y
    `utf8mb4_0900_ai_ci`. Si no, `ALTER DATABASE defaultdb CHARACTER SET utf8mb4 COLLATE
@@ -210,25 +219,21 @@ que no estaba previsto en el plan.
    En la práctica: Aiven dio MySQL 8.4 ya en `utf8mb4_0900_ai_ci`, así que no hubo que
    cambiarla. Aiven además exige clave primaria en todas las tablas
    (`sql_require_primary_key`); todas las del esquema la tienen.
-5. Crear las tablas desde una PC del equipo, sin guardar la URL en ningún archivo del
-   repositorio:
+5. **Solo para una base nueva y vacía**, crear las tablas desde una PC del equipo, sin
+   guardar la URL en ningún archivo del repositorio:
 
    ```powershell
    cd backend
-   $env:DATABASE_URL="mysql://avnadmin:contraseña@host:puerto/defaultdb?sslaccept=accept_invalid_certs"; npx prisma db push
+   $env:DATABASE_URL="mysql://avnadmin:contraseña@host:puerto/base_nueva?sslcert=/ruta/privada/ca.pem&sslaccept=strict"
+   npx prisma db push
    ```
 
    Una variable ya definida en la terminal tiene prioridad sobre el `backend/.env` (el mismo
    mecanismo que usa `npm run test:db`), así que la base local no se toca. Cerrar esa terminal
    al terminar.
-6. Cargar [demo-seed.sql](demo-seed.sql) en esa base. No hace falta el cliente `mysql` ni
-   Workbench: Prisma ejecuta el archivo, en la misma terminal del paso anterior:
-
-   ```powershell
-   npx prisma db execute --file ../docs/demo-seed.sql --schema prisma/schema.prisma
-   ```
-
-   (También sirve MySQL Workbench conectado a Aiven, con SSL activado.)
+6. Preparar los datos iniciales que correspondan a la instancia nueva. La base publicada ya
+   está cargada: **no ejecutar `demo-seed.sql` ni un reset sobre ella**. El SQL del repositorio
+   es un recurso de instalación local; sus instrucciones están en el [README](../README.md).
 
 ### 6.3 Backend (Render)
 
@@ -303,17 +308,20 @@ No definir `NODE_ENV=production` en Render antes del build: npm saltearía las
 | URL del backend con `http` | El navegador bloquea los pedidos desde una página `https` | Usar siempre la URL `https` de Render |
 | `VITE_API_BASE_URL` cambiada sin volver a publicar | El frontend sigue llamando a la URL vieja | Redeploy del frontend después de cambiarla |
 | Base con otra intercalación | El buscador distingue tildes y mayúsculas, o acentos rotos | Paso 6.2.4, antes de `prisma db push` |
-| Datos de demo con fechas relativas | El Top 10 de la semana y las donaciones de demo "envejecen" y quedan vacíos | Recargar la base antes del video y de la entrega (sección 10) |
-| Credenciales públicas (`123456`) | Cualquiera con el link puede entrar como admin y borrar datos | Recargar la base justo antes de la entrega y tener la recarga a mano para antes de la defensa |
+| Actividad de los últimos siete días | El Top 10 depende de reseñas recientes y puede cambiar con el tiempo | Revisar el contenido antes de grabar y de defender; no reiniciar ni recargar la base para actualizar un ranking |
+| Cuentas de evaluación documentadas | Quien tenga sus credenciales puede usar sus permisos | Reservarlas para la evaluación, conservar respaldos privados y evitar cambios innecesarios antes de presentar |
 | Secretos subidos a GitHub | Cualquiera usa la clave de Gemini, sube fotos a la cuenta de Cloudinary o firma tokens | Solo en el panel de cada servicio; nunca un `.env` de producción en el repo |
-| Cuota gratis de Gemini (20 consultas por día y por modelo) | El bot responde que no está disponible | No gastar consultas probando el día del video o de la defensa |
+| Cuota disponible de Gemini | El bot puede informar temporalmente que no está disponible | Revisar la cuota vigente y ensayar la consulta elegida antes de grabar |
 | Cambios en los planes gratis | Un servicio cambia sus límites o deja de ser gratis | Confirmar los límites al crear las cuentas y mantenerlas activas hasta cerrar la nota (las instancias llegan hasta el 13/11, más la defensa) |
 
 ## 9. Lista de prueba después del deploy
 
-Probar en la URL de producción, desde la computadora **y desde un celular**. Estado de la
-prueba del 12/10/2026, hecha con Playwright en Chromium de escritorio (1366 px) y de celular
-(Pixel 7), más pedidos directos a la API para los servicios externos:
+Las pruebas iniciales del deploy se hicieron el 12/10/2026. En el cierre se comprobaron de
+nuevo los accesos, búsqueda, detalle y persistencia de las imágenes; el **05/12/2026** pasó
+el E2E de la aplicación publicada ([tests.md](tests.md)). La revisión de interfaz incluyó
+anchos de 375, 768 y 1440 px, además de las correcciones de tarjetas en modo oscuro.
+
+Resultados comprobados, con su alcance:
 
 - [x] La landing muestra el top de recetas (pedido público al backend).
 - [x] Login con `juanperez` y con `admindemo`; el admin entra a `/admin`.
@@ -323,16 +331,17 @@ prueba del 12/10/2026, hecha con Playwright en Chromium de escritorio (1366 px) 
 - [x] Subir una foto de receta: su link es de `res.cloudinary.com`. Al borrar la receta, la
       foto se borra de Cloudinary (el link original puede verse un rato más por la caché de su
       CDN; con otro tamaño, `/w_3/...`, Cloudinary ya responde "Resource not found").
-- [ ] Reiniciar el backend desde Render (**Manual Deploy → Restart service**) y verificar que
-      la foto sigue.
-- [ ] Cambiar la foto de perfil y la de un ingrediente: la anterior desaparece de la Media
-      Library de Cloudinary.
+- [x] Las imágenes almacenadas en Cloudinary siguen disponibles después de reactivar Render.
 - [x] Mercado Pago crea el link de pago con el token de prueba (`POST /api/donations/checkout`
       → 201).
 - [x] Una donación pagada con el comprador de prueba de Mercado Pago: vuelve sola al sitio y
       queda completada (12/10, `juanperez` → `luciafernandez`, $1.000).
 - [x] Chefcito Bot responde (una sola consulta, para no gastar la cuota) y usa el inventario.
 - [x] La sesión se mantiene al recargar y el logout funciona.
+
+La prueba completa de pago y la consulta al bot del 12/10 son evidencia histórica. Antes de
+grabar, ensayar nuevamente esos servicios con sus cuentas de prueba y cuotas disponibles.
+Un historial ya cargado no sustituye recorrer el checkout y verificar el pago confirmado.
 
 ## 10. Mantenimiento
 
@@ -343,19 +352,14 @@ prueba del 12/10/2026, hecha con Playwright en Chromium de escritorio (1366 px) 
   minutos, sin cortes: cambia a la versión nueva cuando está lista). Render solo vuelve a
   publicar el backend si el push cambia algo dentro de `backend/` (su Root Directory). La base
   nunca cambia con un push.
-- **Recargar los datos de demo** (antes del video, de la entrega y de la defensa). Borra todos
-  los datos, vuelve a crear las tablas y carga el seed. Se pierde todo lo que se haya cargado a
-  mano en el deploy:
-
-  ```powershell
-  cd backend
-  $env:DATABASE_URL="mysql://avnadmin:contraseña@host:puerto/defaultdb?sslaccept=accept_invalid_certs"
-  npx prisma db push --force-reset --skip-generate
-  npx prisma db execute --file ../docs/demo-seed.sql --schema prisma/schema.prisma
-  ```
-
-  Las fotos que se habían subido quedan en Cloudinary sin uso: se pueden borrar desde la Media
-  Library (buscando `chefcito`).
+- **Conservar los datos publicados.** Grabar un video, ejecutar el E2E o publicar una versión
+  del frontend no requiere reiniciar ni recargar MySQL. `demo-seed.sql` se utiliza para la
+  instalación local. No ejecutar resets ni limpiar carpetas de Cloudinary sobre el despliegue.
+- **Respaldos y cambios de esquema.** Antes de una modificación de la base publicada,
+  respaldar esquema y datos, verificar su restauración en otra base y revisar el cambio que
+  se aplicará. Las credenciales y los respaldos se mantienen en un almacenamiento privado.
+- **Ranking semanal.** El Top 10 usa reseñas de los últimos siete días. Comprobarlo antes
+  de presentar; la actividad reciente cambia naturalmente con la fecha.
 - **Logs:** si algo falla, los paneles de Render y Vercel muestran la salida del build y del
   servidor. Los errores del backend responden siempre JSON sin detalles internos, así que el
   motivo real está en esos logs.
@@ -375,10 +379,9 @@ prueba del 12/10/2026, hecha con Playwright en Chromium de escritorio (1366 px) 
   con el `API Secret`, que nunca sale del backend.
 - **¿Por qué tarda el primer ingreso?** Render gratis apaga el backend tras 15 minutos sin uso
   y lo vuelve a encender con el primer pedido.
-- **¿Por qué hace falta CORS?** Frontend y backend están en dominios distintos; el backend solo
-  acepta pedidos del dominio del frontend. El frontend tampoco deja que otros sitios lean sus
-  archivos: Vercel respondía `Access-Control-Allow-Origin: *` y `vercel.json` lo limita a su
-  propio dominio.
+- **¿Por qué hace falta CORS?** Frontend y backend están en dominios distintos. CORS define
+  qué orígenes pueden leer las respuestas desde un navegador; no sustituye al login ni a
+  la autorización por rol, que se verifican en la API.
 - **¿Por qué la regla de redirección del frontend?** Porque las rutas las maneja React Router en
   el navegador: el hosting tiene que devolver siempre `index.html`.
 
@@ -392,7 +395,7 @@ prueba del 12/10/2026, hecha con Playwright en Chromium de escritorio (1366 px) 
 El primer ingreso después de un rato sin uso puede tardar hasta 1 minuto (el backend se
 enciende); después responde normal.
 
-Usuarios de la aplicación (cargados por `demo-seed.sql`):
+Usuarios de acceso a la aplicación publicada:
 
 | Usuario | Contraseña | Rol | Para qué |
 |---|---|---|---|

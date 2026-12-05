@@ -110,8 +110,8 @@ de validación del backend, la falta de conexión y la sesión vencida). En la i
 La foto de portada se comprime en el navegador (WebP, máximo 1280px) antes de subirse
 al backend, que la guarda en Cloudinary (en el deploy) o en disco (en local). En la base de
 datos solo se guarda el link o la ruta, no la imagen, y `resolveImageUrl`
-(`shared/utils/imageUrl.js`) arma la URL completa. También se puede pegar el link de una
-imagen externa.
+(`shared/utils/imageUrl.js`) arma la URL completa. La API también admite URLs externas para
+las imágenes.
 
 ## Deploy
 
@@ -119,3 +119,24 @@ Publicado en Vercel (https://chefcito-gold.vercel.app), con `VITE_API_BASE_URL` 
 backend en Render. `vercel.json` manda todas las rutas a `index.html` para que React Router
 las resuelva. Cada push a `main` lo vuelve a publicar. Ver
 [docs/deploy.md](../docs/deploy.md).
+
+## Tests de entrega
+
+```bash
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+El último comando usa los servidores locales y los datos de instalación documentados en el
+[README principal](../README.md). Para usar la aplicación publicada desde PowerShell:
+
+```powershell
+$env:E2E_BASE_URL='https://chefcito-gold.vercel.app'
+npm.cmd run test:e2e
+Remove-Item Env:E2E_BASE_URL
+```
+
+Con esa variable no se levantan servidores locales. El E2E solo consulta datos: inicia sesión,
+busca Fideos con tuco y abre el detalle. La ejecución del 05/12/2026 aprobó los **4 tests de
+componente y 1 E2E publicado**. Evidencia y reporte en [docs/tests.md](../docs/tests.md).

@@ -171,7 +171,7 @@ El esquema vive en `prisma/schema.prisma`. **Es la fuente de verdad de la BD.**
 | `recipeingredient` | — | Ingredientes requeridos por receta. |
 | `recipecategory` | — | Categorías de una receta. |
 | `step` | `step` | Pasos de preparación de una receta. |
-| `userrecipe` | `userrecipe` | Recetas guardadas por usuarios. |
+| `userrecipe` | `userrecipe` | Vínculo usuario-receta: indica si está guardada y sostiene las reseñas. Desguardar conserva el vínculo si tiene reseñas. |
 | `review` | `review` | Reseñas de usuarios sobre recetas. |
 | `donation` | `donation` | Donaciones entre usuarios. |
 | `follow` | `follow` | Quién sigue a quién (PK `idFollower + idFollowed`). |
@@ -386,8 +386,12 @@ Esto evita abrir múltiples conexiones innecesarias a la BD.
 - [x] Al menos 2 niveles de acceso (USER / ADMIN)
 - [x] Rutas protegidas por nivel de acceso
 - [x] Ambientes con `.env` (desarrollo) y `.env.test` (base de test)
-- [x] 1 test automatizado por integrante (4 unitarios, ver [docs/tests.md](../docs/tests.md))
-- [x] 1 test de integración (Supertest)
+- [x] 1 test automatizado por integrante: cinco suites y 30 casos unitarios, ver [docs/tests.md](../docs/tests.md)
+- [x] 1 suite de integración: 10 casos con Supertest, incluidos persistencia y autorización de usuario/administrador
+
+Ejecución completa del 05/12/2026: **40 casos aprobados, sin omitidos**, con la base
+`chefcito_test` separada. La regresión de guardados comprueba que desguardar una receta no
+elimine las reseñas que dependen del mismo vínculo.
 
 ---
 

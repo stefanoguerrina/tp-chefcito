@@ -20,6 +20,9 @@ Aplicación web orientada a facilitar la planificación y elección de comidas a
 
 <br>https://drive.google.com/file/d/1h8rXkTWX_Fp8QzK-eL0guhFhasrMoLgt/view?usp=sharing
 
+`RecommendedRecipes` representa las sugerencias calculadas por el asistente a partir del
+inventario. No se almacena como una relación adicional en MySQL.
+
 ### Tecnologías
 |Parte|Tecnología|
 |:-|:-|
@@ -64,7 +67,9 @@ Adicionales para Aprobación:
 |Otros | 1. Brindar asistencia personalizada mediante un ChatBot implementado con IA<br>2. Cálculo de valores nutricionales por porción de cada receta<br>3. Panel de administración con resumen de la aplicación y gestión de usuarios, roles, ingredientes y categorías<br>4. Pagos reales con Mercado Pago (modo prueba) para las donaciones<br>5. Fotos de perfil, portada, recetas e ingredientes subidas desde la app (a Cloudinary en el deploy)<br>6. Perfil con métricas del usuario y cambio de contraseña<br>7. Modo claro y oscuro |
 
 ## Pull Requests
-Al ser un monorepo, cada PR puede incluir cambios de backend y de frontend. Todos se integraron a `develop`, y `develop` se integra a `main` al cerrar cada entrega.
+Al ser un monorepo, cada PR puede incluir cambios de backend y de frontend. Las tareas se
+integran a `develop`, y `develop` se integra a `main` al cerrar cada entrega. Los ajustes
+registrados directamente como commits se identifican después de la tabla de PRs.
 
 La aplicación está publicada en https://chefcito-gold.vercel.app (links y credenciales en [deploy.md](deploy.md#12-links-y-credenciales)).
 
@@ -109,3 +114,33 @@ La aplicación está publicada en https://chefcito-gold.vercel.app (links y cred
 |[#39](https://github.com/stefanoguerrina/tp-chefcito/pull/39)|Guerrina, Stéfano|`develop` → `main` con la documentación del deploy y la corrección de la landing (T-6.6)|
 |[#40](https://github.com/stefanoguerrina/tp-chefcito/pull/40)|Guerrina, Stéfano|Correcciones de la app en celular (zoom al tocar los campos, teclado del login, scroll detrás de los modales, calendario del registro y pantallas que se salían del ancho) y CORS del frontend limitado a su dominio|
 |[#41](https://github.com/stefanoguerrina/tp-chefcito/pull/41)|Guerrina, Stéfano|`develop` → `main` con las correcciones de celular y de CORS (T-6.6)|
+|[#42](https://github.com/stefanoguerrina/tp-chefcito/pull/42)|Guerrina, Stéfano|Desguardar una receta conserva las reseñas del usuario|
+|[#43](https://github.com/stefanoguerrina/tp-chefcito/pull/43)|Guerrina, Stéfano|`develop` → `main` con la confirmación de contraseña y la corrección de guardados|
+
+Otros cambios integrados:
+
+| Commit | Cambio |
+|---|---|
+| [`9879e62`](https://github.com/stefanoguerrina/tp-chefcito/commit/9879e62) | Confirmación de contraseña en el registro |
+| [`a6321df`](https://github.com/stefanoguerrina/tp-chefcito/commit/a6321df) | Una categoría visible por tarjeta y contador circular de las categorías restantes |
+
+## Entrega final
+
+Preparación de Aprobación Directa para la defensa del **14/12/2026**. Seguimiento docente y
+condición administrativa confirmados por el equipo. La evidencia actualizada de las pruebas
+está en [tests.md](tests.md).
+
+| Recurso | Enlace |
+|---|---|
+| Backend del monorepo | [backend/](https://github.com/stefanoguerrina/tp-chefcito/tree/main/backend) |
+| Frontend del monorepo | [frontend/](https://github.com/stefanoguerrina/tp-chefcito/tree/main/frontend) |
+| Modelo | [Modelo de esta propuesta](#modelo) |
+| Aplicación y accesos | [deploy.md](deploy.md#12-links-y-credenciales) |
+| API | [api.md](api.md) |
+| Tests y evidencia | [tests.md](tests.md) |
+| Revisión docente | [Issues](https://github.com/stefanoguerrina/tp-chefcito/issues) |
+
+### Video de funcionamiento
+
+Pendiente de grabación y publicación. Se incorporará aquí el enlace accesible a los docentes
+y se incluirá en el formulario al terminar la grabación.

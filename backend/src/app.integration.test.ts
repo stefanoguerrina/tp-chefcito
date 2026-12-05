@@ -5,6 +5,7 @@ import { describe, it, expect, afterAll } from 'vitest';
 import request from 'supertest';
 import app from './app.js';
 import prisma from './core/prismaClient.js';
+import { ADMIN_ROLE_ID } from './features/user/models/userModel.js';
 
 describe('API sin base de datos: respuestas de error en JSON', () => {
   it('una ruta inexistente responde 404 con un mensaje', async () => {
@@ -48,7 +49,7 @@ describe('API sin base de datos: respuestas de error en JSON', () => {
 });
 
 // Este bloque escribe en la base: solo corre si existe backend/.env.test con una base de test
-// aparte (ver vitest.config.ts). Así nunca toca la base de desarrollo.
+// aparte (ver vitest.config.mts). Así nunca toca la base de desarrollo.
 describe.skipIf(process.env.HAS_TEST_DATABASE !== 'true')('API con la base de test: registro, login y ruta protegida', () => {
   // Usuario único en cada corrida, para no chocar con uno que haya quedado de otra.
   const suffix = Date.now();
@@ -60,9 +61,12 @@ describe.skipIf(process.env.HAS_TEST_DATABASE !== 'true')('API con la base de te
     email: `test.user.${suffix}@chefcito.test`,
   };
   let createdUserId: number | undefined;
+  let createdAdminId: number | undefined;
+  let userToken: string;
 
-  // Borra el usuario creado (sus roles se borran en cascada) y cierra la conexión.
+  // Borra los usuarios creados (sus roles se borran en cascada) y cierra la conexión.
   afterAll(async () => {
+    if (createdAdminId) await prisma.user.delete({ where: { id: createdAdminId } });
     if (createdUserId) await prisma.user.delete({ where: { id: createdUserId } });
     await prisma.$disconnect();
   });
@@ -82,12 +86,46 @@ describe.skipIf(process.env.HAS_TEST_DATABASE !== 'true')('API con la base de te
     expect(loginResponse.body.token).toEqual(expect.any(String));
     // Aunque la base de test arranque vacía, un usuario registrado nunca es administrador.
     expect(loginResponse.body.isAdmin).toBe(false);
+    userToken = loginResponse.body.token;
 
     const profileResponse = await request(app)
       .get(`/api/users/${createdUserId}`)
       .set('Authorization', `Bearer ${loginResponse.body.token}`);
     expect(profileResponse.status).toBe(200);
     expect(profileResponse.body).toMatchObject({ id: createdUserId, email: newUser.email });
+  });
+
+  it('un usuario común no puede acceder al resumen administrativo (403)', async () => {
+    const response = await request(app)
+      .get('/api/admin/summary')
+      .set('Authorization', `Bearer ${userToken}`);
+
+    expect(response.status).toBe(403);
+    expect(response.body.message).toBe('Acceso denegado. Se requiere rol de administrador.');
+  });
+
+  it('un administrador recibe su nivel en el login y puede acceder al resumen', async () => {
+    const adminUser = {
+      ...newUser,
+      username: `test.admin.${suffix}`,
+      email: `test.admin.${suffix}@chefcito.test`,
+    };
+    const registered = await request(app).post('/api/auth/register').send(adminUser);
+    expect(registered.status).toBe(201);
+    createdAdminId = registered.body.id;
+    // El permiso lo prepara el test en su base aislada; el registro público no otorga admin.
+    await prisma.userRole.create({ data: { userId: createdAdminId!, roleId: ADMIN_ROLE_ID } });
+
+    const login = await request(app).post('/api/auth/login')
+      .send({ username: adminUser.username, password: adminUser.password });
+    expect(login.status).toBe(200);
+    expect(login.body.isAdmin).toBe(true);
+
+    const response = await request(app).get('/api/admin/summary')
+      .set('Authorization', `Bearer ${login.body.token}`);
+    expect(response.status).toBe(200);
+    expect(response.body.activeUsersCount).toBeGreaterThanOrEqual(2);
+    expect(response.body.recipesCount).toEqual(expect.any(Number));
   });
 
   it('el mismo usuario no se puede registrar dos veces (409 con el campo)', async () => {

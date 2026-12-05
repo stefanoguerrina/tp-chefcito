@@ -1,5 +1,6 @@
 // Test end-to-end: un usuario de demo inicia sesión, busca "fideos" y abre la receta encontrada.
-// Recorre front, back y base juntos, como lo haría una persona (usa los datos de demo-seed.sql).
+// Recorre front, back y base juntos, sin modificar datos. Usa las cuentas y la receta
+// documentadas tanto en la instalación local como en la aplicación publicada.
 import { test, expect } from '@playwright/test';
 
 const DEMO_USER = { username: 'juanperez', password: '123456' };
